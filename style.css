@@ -2493,3 +2493,30 @@ body.dark .res-box,
   background: #0f172a;
   border-color: #1e3a8a;
 }
+
+body.dark a,
+body.dark-theme a,
+[data-theme="dark"] a {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+
+body.dark a:hover,
+body.dark-theme a:hover,
+[data-theme="dark"] a:hover {
+  color: #7dd3fc;
+}
+
+.app-card a,
+.apps-grid a,
+a.btn,
+a.app-btn,
+body.dark .app-card a,
+body.dark-theme .app-card a,
+[data-theme="dark"] .app-card a,
+body.dark a.btn,
+body.dark-theme a.btn,
+[data-theme="dark"] a.btn {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
