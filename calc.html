@@ -52,7 +52,7 @@
         <option value="shymkent">Шымкент (скоро)</option>
       </select>
     </div>
-      <button class="theme-toggle" onclick="toggleTheme()">🌓 Сменить тему</button>  
+      <button class="theme-toggle" onclick="toggleTheme()">Сменить тему</button>  
     </div>
   <nav>
       <div class="nav-container">
@@ -69,40 +69,57 @@
         </div>
     </nav>
   </header>
-  <main class="page-container">
-  <span class="reading-time">Время чтения: 1 мин</span>
-  <h1 class="page-title">Окупаемость проездного (7 500 ₸)</h1>
-  <p class="page-subtitle">Сравните расходы при разовой оплате (110 ₸) и покупке месячного проездного:</p>
+  <section class="calc-card">
+  <h2>Калькулятор расходов на проезд в Астане</h2>
+  <br>
+  <p class="info-note">
+    Рассчитайте затраты на транспорт в месяц и узнайте, выгодно ли покупать проездной билет.
+  </p>
 
-  <div class="table-container">
-    <table class="calc-table">
-      <thead>
-        <tr>
-          <th>Поездок в день</th>
-          <th>20 дней (Только работа)</th>
-          <th>30 дней (Ежедневно)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1–2 поездки</td>
-          <td>4 400 ₸ <span class="badge-no">Выгоднее платить поштучно</span></td>
-          <td>6 600 ₸ <span class="badge-no">Выгоднее платить поштучно</span></td>
-        </tr>
-        <tr>
-          <td>3 поездки</td>
-          <td>6 600 ₸ <span class="badge-no">Выгоднее платить поштучно</span></td>
-          <td>9 900 ₸ <span class="badge-yes">Экономия 2 400 ₸ с проездным</span></td>
-        </tr>
-        <tr>
-          <td>4+ поездок (с пересадками)</td>
-          <td>8 800 ₸ <span class="badge-yes">Экономия 1 300 ₸ с проездным</span></td>
-          <td>13 200 ₸ <span class="badge-yes">Экономия 5 700 ₸ с проездным</span></td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="calc-grid">
+    <div class="calc-field">
+      <label for="tripType">Тип маршрутов:</label>
+      <select id="tripType">
+        <option value="110">Городской / Экспресс / LRT (110 ₸ / 200 ₸)</option>
+        <option value="200">Только LRT (200 ₸)</option>
+        <option value="250">Пригородный маршрут (от 110 до 400 ₸)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label for="tripsPerDay">Поездок в день (с учётом пересадок):</label>
+      <input type="number" id="tripsPerDay" value="2" min="1" max="20">
+    </div>
+
+    <div class="calc-field">
+      <label for="daysPerMonth">Дней поездок в месяц:</label>
+      <input type="number" id="daysPerMonth" value="22" min="1" max="31">
+    </div>
+
+    <div class="calc-field">
+      <label for="transfersPerDay">Бесплатных пересадок в течение 60 мин (в день):</label>
+      <input type="number" id="transfersPerDay" value="0" min="0" max="10">
+    </div>
   </div>
-</main>
+
+  <div class="calc-results" id="calcResults">
+    <div class="res-box">
+      <span class="res-label">Всего платных поездок:</span>
+      <strong class="res-value" id="resTotalTrips">44</strong>
+    </div>
+    <div class="res-box">
+      <span class="res-label">Затраты по разовому тарифу:</span>
+      <strong class="res-value" id="resSingleCost">4 840 ₸</strong>
+    </div>
+    <div class="res-box">
+      <span class="res-label">Месячный проездной (город):</span>
+      <strong class="res-value">7 500 ₸</strong>
+    </div>
+  </div>
+
+  <div class="calc-verdict" id="calcVerdict"></div>
+</section>
+
   <footer>
   <div class="footer-container">
     <div class="footer-section">
@@ -228,6 +245,47 @@
     }
   });
 </script>
-</body>
+<script>
+  const tripType = document.getElementById("tripType");
+  const tripsPerDay = document.getElementById("tripsPerDay");
+  const daysPerMonth = document.getElementById("daysPerMonth");
+  const transfersPerDay = document.getElementById("transfersPerDay");
+
+  const resTotalTrips = document.getElementById("resTotalTrips");
+  const resSingleCost = document.getElementById("resSingleCost");
+  const calcVerdict = document.getElementById("calcVerdict");
+
+  const PASS_PRICE = 7500; // Стоимость месячного городского проездного
+
+  function calculateTransport() {
+    const fare = Number(tripType.value) || 0;
+    const trips = Math.max(0, Number(tripsPerDay.value) || 0);
+    const days = Math.max(0, Number(daysPerMonth.value) || 0);
+    const freeTransfers = Math.max(0, Math.min(trips, Number(transfersPerDay.value) || 0));
+
+    const paidTripsPerDay = Math.max(0, trips - freeTransfers);
+    const totalPaidTrips = paidTripsPerDay * days;
+    const totalCost = totalPaidTrips * fare;
+
+    resTotalTrips.textContent = totalPaidTrips;
+    resSingleCost.textContent = totalCost.toLocaleString("ru-RU") + " ₸";
+
+    if (totalCost > PASS_PRICE) {
+      const diff = totalCost - PASS_PRICE;
+      calcVerdict.textContent = ` Выгоднее купить месячный проездной: экономия составит ${diff.toLocaleString("ru-RU")} ₸ в месяц.`;
+    } else if (totalCost === PASS_PRICE) {
+      calcVerdict.textContent = " Затраты равны стоимости месячного проездного.";
+    } else {
+      const diff = PASS_PRICE - totalCost;
+      calcVerdict.textContent = ` Выгоднее платить разово: проездной выйдет дороже на ${diff.toLocaleString("ru-RU")} ₸.`;
+    }
+  }
+
+  [tripType, tripsPerDay, daysPerMonth, transfersPerDay].forEach(el => {
+    el.addEventListener("input", calculateTransport);
+  });
+
+  calculateTransport();
+</script>
 </body>
 </html>

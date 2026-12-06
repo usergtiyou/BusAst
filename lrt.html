@@ -51,7 +51,7 @@
         <option value="shymkent">Шымкент (скоро)</option>
       </select>
     </div>
-      <button class="theme-toggle" onclick="toggleTheme()">🌓 Сменить тему</button>
+      <button class="theme-toggle" onclick="toggleTheme()">Сменить тему</button>
       
     </div>
   <nav>
@@ -71,7 +71,7 @@
   </header>
 
   <main>
-    <span class="reading-time">Время чтения: 3 мин</span>
+    <span class="reading-time">Время чтения: 2 мин</span>
     <div class="lrt-hero">
       <h1>Tarlan Astana LRT</h1>
       <p>
@@ -108,33 +108,34 @@
     </div>
 
     
-<div class="schedule-block">
-  <h3>🚝 Режим работы Tarlan Astana LRT</h3>
-  <ul class="schedule-details">
-    <li><strong>График движения:</strong> ежедневно с 06:00 до 23:00</li>
-  </ul>
-  <p class="schedule-note">
-    ✅График работы LRT фиксированный и не меняется даже в праздничные дни.
-  </p>
-</div>
-<div class="info-card">
-  <h3>💳 Стоимость и способы оплаты проезда в LRT</h3>
-  
-  <div class="lrt-payment-tariff">
-    <div class="tariff-price">200 ₸</div>
-    <div class="tariff-desc">
+<section class="lrt-card">
+  <h2>Режим работы Tarlan Astana LRT</h2>
+  <div class="schedule-box">
+    <span class="schedule-time">Ежедневно с 06:00 до 23:00</span>
+    <p class="info-note">
+      График работы LRT фиксированный и не меняется даже в праздничные дни.
+    </p>
+  </div>
+</section>
+
+<section class="lrt-card">
+  <h2>Стоимость и способы оплаты проезда в LRT</h2>
+
+  <div class="fare-banner">
+    <div class="fare-price">200 ₸</div>
+    <div class="fare-desc">
       <strong>Единый тариф на проезд.</strong> Для детей и других льготных категорий граждан проезд <strong>бесплатный</strong> при наличии именной физической льготной карты.
     </div>
   </div>
 
-  <h4 style="color: var(--primary); margin: 1.5rem 0 0.75rem 0; font-size: 1.1rem;">Доступные способы оплаты:</h4>
+  <h3 class="payment-subtitle">Доступные способы оплаты:</h3>
 
-  <div class="lrt-payment-grid">
-    
-    <div class="lrt-pay-card">
-      <div class="pay-icon">📱</div>
-      <h5>1. Приложение любого банка (QR)</h5>
-      <ol class="bank-pay-steps">
+  <div class="payment-methods">
+    <div class="payment-item">
+      <div class="payment-item-title">
+        <span class="step-badge">1</span> Приложение любого банка (QR)
+      </div>
+      <ol class="payment-steps">
         <li>Откройте приложение вашего банка и перейдите в раздел <strong>«Платежи»</strong>.</li>
         <li>В поиске введите <strong>«LRT»</strong> и выберите <strong>«Оплата проезда»</strong>.</li>
         <li>Укажите необходимое количество билетов и подтвердите оплату.</li>
@@ -142,27 +143,28 @@
       </ol>
     </div>
 
-   
-    <div class="lrt-pay-card">
-      <div class="pay-icon">💳</div>
-      <h5>2. Транспортная карта Transcard</h5>
+    <div class="payment-item">
+      <div class="payment-item-title">
+        <span class="step-badge">2</span> Транспортная карта Transcard
+      </div>
       <p>
-        Как и в городских автобусах, вы можете приобрести физическую пополняемую транспортную карту за <strong>1000 тенге</strong> и прикладывать её к турникету при входе.
+      Как и в городских автобусах, вы можете приобрести физическую пополняемую транспортную карту за <strong>1000 теңге</strong> и прикладывать её к турникету при входе. Для школьников, пенсионеров и других льготных категорий граждан предусмотрена именная физическая льготная карта за <strong>1200 теңге</strong>, по которой они имеют право на <strong>бесплатный проезд</strong>.
       </p>
     </div>
 
-   
-    <div class="lrt-pay-card">
-      <div class="pay-icon">🎟️</div>
-      <h5>3. Билетные автоматы на станциях</h5>
+    <div class="payment-item">
+      <div class="payment-item-title">
+        <span class="step-badge">3</span> Билетные автоматы на станциях
+      </div>
       <p>
         На каждой эстакадной станции LRT установлены терминалы и билетные автоматы, где можно приобрести разовый билет перед проходом через турникет.
       </p>
     </div>
   </div>
-</div>
+</section>
+
 <div class="info-card">
-  <h3>🗺️ Линии транспортной сети LRT</h3>
+  <h3>Линии транспортной сети LRT</h3>
   <p style="margin-bottom: 1.25rem;">
     Проект развития легкорельсового транспорта включает основную действенную магистраль и перспективы расширения сети:
   </p>
@@ -174,7 +176,7 @@
       <div class="line-header">
     <span class="line-badge line-1">Линия 1</span>
     <span class="line-status">Основная эстакадная линия (18 станций)</span>
-    <span class="line-time-badge">⏱️ Время в пути: ~40 минут</span>
+    <span class="line-time-badge">⏱Время в пути: ~35-40 минут</span>
   </div>
       <p class="line-stations-title"><strong>Станции маршрута:</strong></p>
 
@@ -208,10 +210,14 @@
         <p>Протяжённость 9,13 км. Номера станций:201-209. Пойдет от станции «Сыганак» через проспекты Туран, Сарыарка и Женис до старого вокзала «Астана-1»</p>
       </div>
 
+      <br>
+
       <div class="line-card">
         <span class="line-badge line-3">Линия 3(Направление в сторону Жагалау)</span>
         <p>Протяжённость 8,38 км. Номера станций:301-309. Протянется вдоль улицы Сыганак и проспекта Чингиза Айтматова к району ТРЦ «Хан Шатыр» и жилому массиву Жагалау.</p>
       </div>
+
+      <br>
 
       <div class="line-card">
         <span class="line-badge line-4">Линия 4(Линия в сторону Косшы)</span>
