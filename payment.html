@@ -203,6 +203,51 @@
 
   </div>
 </section>
+
+<section class="zone-checker-card">
+  <h3>Проверка тарифной зоны пригорода</h3>
+  <p class="zone-checker-desc">Выберите населённый пункт, чтобы узнать тарифную зону и стоимость проезда:</p>
+
+  <div class="zone-checker-controls">
+    <select id="suburbSelect" class="zone-select">
+      <option value="">— Выберите посёлок или направление —</option>
+      <optgroup label="Зона 1 (ближний пригород — 110 ₸)">
+        <option value="1">Косшы (маршруты № 302, 303, 320, 323)</option>
+        <option value="1">Караоткель / Ильинка (маршрут № 305)</option>
+        <option value="1">Жибек Жолы (маршруты № 304, 315, 316, 322, 327)</option>
+        <option value="1">Коянды (маршруты № 307/307А, 317)</option>
+        <option value="1">Талапкер (маршруты № 306, 310, 311, 326)</option>
+        <option value="1">Каражар (маршрут № 305, 312)</option>
+        <option value="1">Тайтобе (маршрут № 302)</option>
+      </optgroup>
+      <optgroup label="Зона 2 (средний пригород — 200 ₸)">
+        <option value="2">Кабанбай батыра / Рождественка (маршруты № 308, 309)</option>
+        <option value="2">Рахымжана Кошкарбаева (маршрут №309)</option>
+        <option value="2">Бозайгыр (маршрут № 329)</option>
+        <option value="2">Софиевка (маршрут № 317)</option>
+        <option value="2">Ыбырая Алтынсарина (маршрут № 319)</option>
+        <option value="2">Нуресиль (маршрут № 311)</option>
+        <option value="2">Кызылсуат (маршруты № 313, 314)</option>
+        <option value="2">Каражар (маршруты № 308, 309)</option>
+        <option value="2">дачный посёлок Нурлы (маршрут № 321)</option>
+        <option value="2">Аккайын (маршрут № 318)</option>
+      </optgroup>
+      <optgroup label="Зона 3 (дальний пригород — 300 ₸)">
+        <option value="3">Акмол / Малиновка (маршруты №305, 312)</option>
+        <option value="3">Отемыс (маршруты № 312)</option>
+        <option value="3">Жалтырколь (маршрут № 316)</option>
+        <option value="3">Бабатай (маршрут № 315, 327)</option>
+        <option value="3">Арнасай (маршрут № 327)</option>
+      </optgroup>
+      <optgroup label="Зона 4 (отдалённые направления — 400 ₸)">
+        <option value="4">Аршалы / Вишнёвка (маршрут № 315)</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <div id="zoneResult" class="zone-result" style="display: none;"></div>
+</section>
+
   </main>
 
   

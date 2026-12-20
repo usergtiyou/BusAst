@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6PNS1T2KX"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -76,10 +75,145 @@
       Полный перечень городских, пригородных и экспресс-автобусов столицы.
     </p>
 
+<section class="detours-banner" id="detoursBanner">
+  <div class="detours-header">
+    <div class="detours-title-wrap">
+     <span class="detours-badge has-alerts" id="detoursStatusBadge">Изменения: 3</span>
+      <h3 class="detours-title">Временные изменения и объезды</h3>
+    </div>
+    <button type="button" class="detour-report-btn" id="openDetourModalBtn">
+      Сообщить об объезде
+    </button>
+  </div> 
+    <div class="detours-list" id="detoursList">
+    <div class="detour-item">
+      <div class="detour-item-top">
+        <span class="detour-routes">№ 27, 28, 46, 54, 70, 84</span>
+        <span class="detour-date">15 дек 2026</span>
+      </div>
+      <p class="detour-desc">
+        Временно не останавливаются на остановке «ЖК Nura Esil» в направлении пр. аль-Фараби.
+      </p>
+    </div>
+
+    <div class="detour-item">
+      <div class="detour-item-top">
+        <span class="detour-routes">№ 2, 56, 71</span>
+        <span class="detour-date">12 дек 2026</span>
+      </div>
+      <p class="detour-desc">
+        Временный объезд в обе стороны: маршруты сворачивают на ул. Айнаколь, затем на ул. Кордай, после чего возвращаются на улицу Балкантау.
+      </p>
+    </div>
+
+    <div class="detour-item">
+      <div class="detour-item-top">
+        <span class="detour-routes">№ 29, 29А, 32, 40, 46, 51, 57, 504, 507</span>
+        <span class="detour-date">9 дек 2026</span>
+      </div>
+      <p class="detour-desc">
+        Не проезжают по участку ул. Сыганак в направлении Дома министерств. В обратную сторону (в сторону пр. Туран) маршруты курсируют по штатной схеме.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<div class="detour-modal-overlay" id="detourModal" aria-hidden="true">
+  <div class="detour-modal" role="dialog" aria-labelledby="detourModalTitle">
+    <div class="detour-modal-header">
+      <h3 id="detourModalTitle">Сообщить об изменении маршрута</h3>
+      <button type="button" class="detour-close-btn" id="closeDetourModalBtn" aria-label="Закрыть">&times;</button>
+    </div>
+
+    
+    <form action="https://formspree.io/f/xdezlopz" method="POST" id="detourForm" class="detour-form">
+      <input type="hidden" name="form-name" value="detour-report" />
+
+      <label class="detour-label">
+        Номер маршрута (или нескольких)
+        <input type="text" name="route_number" id="detourRouteInput" placeholder="Например: № 46 или 302, 303" required />
+      </label>
+
+      <label class="detour-label">
+        Тип сообщения
+        <select name="reason" id="detourReasonInput">
+          <option value="Ремонт дороги / перекрытие">Ремонт дороги / перекрытие улицы</option>
+          <option value="Буран / закрытие трассы">Буран / закрытие пригородной трассы</option>
+          <option value="Не останавливается на остановке">Автобус не останавливается на остановке</option>
+          <option value="ДТП / затор">ДТП или временный объезд</option>
+          <option value="Другое">Другое изменение схемы</option>
+        </select>
+      </label>
+
+      
+      <div id="skipStopFields" style="display: none; flex-direction: column; gap: 0.85rem;">
+        <label class="detour-label">
+          Название остановки
+          <input type="text" name="skipped_stop" id="detourStopInput" placeholder="Например: ТРЦ Хан Шатыр" />
+        </label>
+
+        <label class="detour-label">
+          В каком направлении
+          <input type="text" name="direction" id="detourDirectionInput" placeholder="Например: в сторону Аэропорта / оба направления" />
+        </label>
+      </div>
+
+      <label class="detour-label">
+        Подробности
+        <textarea name="details" id="detourDetailsInput" rows="3" placeholder="Укажите улицу, остановки или как именно объезжает автобус..." required></textarea>
+      </label>
+
+      <div class="detour-form-actions">
+        <button type="button" class="detour-cancel-btn" id="cancelDetourModalBtn">Отмена</button>
+        <button type="submit" class="detour-submit-btn">Отправить сообщение</button>
+      </div>
+    </form>
+
+    <div class="detour-success-msg" id="detourSuccessMsg" style="display: none;">
+      Спасибо! Сообщение отправлено. После проверки информация появится в списке изменений.
+    </div>
+  </div>
+</div>
+
+
+    <div class="route-filters" id="routeFilters">
+        <button type="button" class="filter-btn active" data-filter="all">Все</button>
+        <button type="button" class="filter-btn" data-filter="city">Городские</button>
+        <button type="button" class="filter-btn" data-filter="express">Экспресс</button>
+        <button type="button" class="filter-btn" data-filter="suburb">Пригородные</button>
+    </div>
+
+    
+      <section id="favoritesSection" class="favorites-section" style="display: none;">
+          <div class="favorites-header">
+            <h2>★ Избранные маршруты</h2>
+             <button type="button" id="clearFavoritesBtn" class="clear-fav-btn">Очистить</button>
+           </div>
+         <div id="favoritesList" class="favorites-list"></div>
+        </section>
+
     
     <div class="search-container" style="margin-top: 1.25rem;">
       <input type="text" id="routeSearch" class="search-input" onkeyup="filterRoutes()" placeholder="Поиск по номеру или остановке...">
     </div>
+
+    <div class="quick-places" id="quickPlaces">
+        <span class="quick-places-label">Популярные точки:</span>
+            <button type="button" class="place-chip" data-query="Аэропорт">Аэропорт</button>
+            <button type="button" class="place-chip" data-query="Нурлы жол">Вокзал Нурлы жол</button>
+            <button type="button" class="place-chip" data-query="Астана-1">Вокзал Астана-1</button>
+            <button type="button" class="place-chip" data-query="Хан Шатыр">Хан Шатыр</button>
+            <button type="button" class="place-chip" data-query="Мега">Mega Silk Way</button>
+            <button type="button" class="place-chip" data-query="Дом министерств">Дом министерств</button>
+            <button type="button" class="place-chip" data-query="ЕНУ">ЕНУ</button>
+            <button type="button" class="place-chip" data-query="Азия парк">Asia-Park</button>
+            <button type="button" class="place-chip" data-query="Керуен">Keruen</button>
+            <button type="button" class="place-chip" data-query="Керуен-сити">Keruen-City</button>
+            <button type="button" class="place-chip" data-query="Астана Арена">Астана Арена</button>
+            <button type="button" class="place-chip" data-query="Сарыарка">Saryarka</button>
+    </div>
+
   
 <div class="schedule-block">
   <h3>Режим работы автобусов</h3>
@@ -94,7 +228,8 @@
 </div>
 
     <div class="routes-container">
-      
+   
+
       
       <h3 class="routes-section-title title-city">Городские маршруты</h3>
       <table class="routes-table">
@@ -158,14 +293,16 @@
           <tr><td class="num-col">№ 52</td><td class="route-col">Жилмассив Тельмана ➔ ТД Асем</td></tr>
           <tr><td class="num-col">№ 53</td><td class="route-col">ЖК Куршевель ➔ Орда базар</td></tr>
           <tr><td class="num-col">№ 54</td><td class="route-col">Улица Болашак ➔ ЖК Комфорт-таун</td></tr>
-          <tr><td class="num-col">№ 55А/55Б</td><td class="route-col">Акмолинская областная больница №2 ➔ Акмолинская областная больница №2 (55А по часовой стрелке, 55Б против часовой)</td></tr>
+          <tr><td class="num-col">№ 55А</td><td class="route-col">Акмолинская областная больница №2 ➔ Акмолинская областная больница №2 (По часовой стрелке)</td></tr>
+          <tr><td class="num-col">№ 55Б</td><td class="route-col">Акмолинская областная больница №2 ➔ Акмолинская областная больница №2 (Против часовой)</td></tr>
           <tr><td class="num-col">№ 56</td><td class="route-col">Жилмассив Промышленный ➔ ЖК Жагалау-4</td></tr>
           <tr><td class="num-col">№ 57</td><td class="route-col">ЖК Ак-Дидар ➔ Вокзал "Нұрлы жол"</td></tr>
           <tr><td class="num-col">№ 58</td><td class="route-col">ЖК Куршевель ➔ Агрогородок</td></tr>
           <tr><td class="num-col">№ 59</td><td class="route-col">ТД Коктем ➔ Экспресс 32 км</td></tr>
-          <tr><td class="num-col">№ 60А/60Б</td><td class="route-col">Городская больница №1 ➔ Школа-гимназия №63(60А по часовой стрелке, 60Б против часовой)</td></tr>
+          <tr><td class="num-col">№ 60А</td><td class="route-col">Городская больница №1 ➔ Школа-гимназия №63(По часовой стрелке)</td></tr>
+          <tr><td class="num-col">№ 60Б</td><td class="route-col">Городская больница №1 ➔ Школа-гимназия №63(Против часовой)</td></tr>
           <tr><td class="num-col">№ 61</td><td class="route-col">ТОО "Теплотранзит" ➔ Улица Шафика Чокина</td></tr>
-          <tr><td class="num-col">№ 62</td><td class="route-col">Улица Байзак Датка ➔ Микрорайон Отау</td></tr>
+          <tr><td class="num-col">№ 62</td><td class="route-col">Улица Байзак Датка ➔ Улица А-91</td></tr>
           <tr><td class="num-col">№ 63</td><td class="route-col">Улица Шафика Чокина ➔ Вокзал Астана-1</td></tr>
           <tr><td class="num-col">№ 64</td><td class="route-col">Улица Карасу ➔ Завод по производству мебели ➔ Улица Карасу</td></tr>
           <tr><td class="num-col">№ 65</td><td class="route-col">Микрорайон Отау ➔ Улица Болашак</td></tr>
@@ -180,7 +317,7 @@
           <tr><td class="num-col">№ 74</td><td class="route-col">ЖК Алтын бесик ➔ Переулок Дегелен</td></tr>
           <tr><td class="num-col">№ 75</td><td class="route-col">Вокзал "Нұрлы жол" ➔ Жилмассив Куйгенжар</td></tr>
           <tr><td class="num-col">№ 76</td><td class="route-col">Рынок Алай ➔ Жилмассив Железнодорожный</td></tr>
-          <tr><td class="num-col">№ 78</td><td class="route-col">Национальный кординационный центр экстренной помощи</td></tr>
+          <tr><td class="num-col">№ 78</td><td class="route-col">Национальный кординационный центр экстренной помощи ➔ Школа-лицей №64</td></tr>
           <tr><td class="num-col">№ 80</td><td class="route-col">Акмолинская областная больница №2 ➔ Жилмассив Куйгенжар</td></tr>
           <tr><td class="num-col">№ 81</td><td class="route-col">Орда базар ➔ Специализированный ЦОН</td></tr>
           <tr><td class="num-col">№ 82</td><td class="route-col">Орда базар ➔ Школа Зерде</td></tr>
@@ -197,7 +334,7 @@
       <h3 class="routes-section-title title-suburban">Пригородные маршруты</h3>
       <div class="route-info-box route-info-suburban">
   <p>
-    <strong>Пригородные маршруты (№ 302-329)</strong> обеспечивают транспортную связь столицы с близлежащими населёнными пунктами Акмолинской области (город Косшы, сёла Жибек Жолы, Коянды, Талапкер, Кабанбай батыра и др.). Посадка осуществляется на крупных пересадочных узлах (ТРЦ Asia-park, Акмолинская городская №2, Рынок Алай, улица Медеу). Стоимость проезда при безналичной оплате 13 теңге за километр. При наличной оплате 19 теңге за километр
+    <strong>Пригородные маршруты (№ 302-329)</strong> обеспечивают транспортную связь столицы с близлежащими населёнными пунктами Акмолинской области (город Косшы, сёла Жибек Жолы, Коянды, Талапкер, Кабанбай батыра и др.). Посадка осуществляется на крупных пересадочных узлах (ТРЦ Asia-park, Акмолинская городская №2, Рынок Алай, улица Медеу). Стоимость проезда при безналичной оплате 110 теңге до 400 в зависимости от пригородной зоны.
   </p>
 </div>
       <table class="routes-table">
@@ -240,7 +377,7 @@
       <h3 class="routes-section-title title-express">Экспресс-маршруты</h3>
       <div class="route-info-box route-info-express">
   <p>
-    <strong>Экспресс-маршруты (№ 501-508)</strong> это быстрая связь между отдаленными районами и ключевыми точками города с минимальным количеством остановок. Автобусы останавливаются только на ключевых пересадочных пунктах и у крупных жилых комплексов. Они пропускают мелкие второстепенные остановки, за счет чего путь из одного конца города в другой занимает значительно меньше времени, так что перед тем как сесть, узнайте, останавливается ли он на нужной вам остановке. Стоимость проезда 300 теңге при безналичной оплате. С наличной оплатой проезд будет стоить 400 теңге.
+    <strong>Экспресс-маршруты (№ 501-508)</strong> - это быстрая связь между отдаленными районами и ключевыми точками города с минимальным количеством остановок. Автобусы останавливаются только на ключевых пересадочных пунктах и у крупных жилых комплексов. Они пропускают мелкие второстепенные остановки, за счет чего путь из одного конца города в другой занимает значительно меньше времени, так что перед тем как сесть, узнайте, останавливается ли он на нужной вам остановке. Стоимость проезда 250 теңге при безналичной оплате. С наличной оплатой проезд будет стоить 300 теңге.
   </p>
 </div>
       <table class="routes-table">
@@ -505,5 +642,6 @@
     }
   });
 </script>
+<script src="script.js"></script>
 </body>
 </html>

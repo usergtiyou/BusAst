@@ -2520,3 +2520,449 @@ body.dark-theme a.btn,
   color: #ffffff !important;
   text-decoration: none !important;
 }
+
+
+body.dark .route-modal-box,
+body.dark-theme .route-modal-box,
+[data-theme="dark"] .route-modal-box {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+body.dark .route-modal-close,
+body.dark-theme .route-modal-close,
+[data-theme="dark"] .route-modal-close {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.zone-checker-card {
+  margin: 24px 0;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.zone-checker-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+
+.zone-checker-desc {
+  margin: 0 0 14px 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.zone-select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: var(--bg-card, #ffffff);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+body.dark .zone-select,
+body.dark-theme .zone-select,
+[data-theme="dark"] .zone-select {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.zone-result {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 4px solid #0284c7;
+  background: rgba(2, 132, 199, 0.08);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+.route-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px 0;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: #0284c7;
+}
+
+.filter-btn.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.favorites-section {
+  margin: 18px 0 26px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  background: rgba(234, 179, 8, 0.08);
+}
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.favorites-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.clear-fav-btn {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: inherit;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.clear-fav-btn:hover {
+  opacity: 1;
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fav-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 14px;
+}
+
+body.dark .fav-card,
+body.dark-theme .fav-card,
+[data-theme="dark"] .fav-card {
+  background: #1e293b;
+}
+
+.fav-card-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fav-badge {
+  font-weight: 700;
+  color: #0284c7;
+  white-space: nowrap;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 2px 6px 2px 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+  vertical-align: middle;
+}
+
+.star-btn:hover {
+  transform: scale(1.18);
+  color: #eab308;
+}
+
+.star-btn.active {
+  color: #eab308;
+}
+
+.quick-places {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 14px 0;
+}
+
+.quick-places-label {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-right: 4px;
+}
+
+.place-chip {
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.place-chip:hover {
+  border-style: solid;
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.08);
+  color: #0284c7;
+}
+
+/* === БЛОК ВРЕМЕННЫХ ИЗМЕНЕНИЙ И ОБЪЕЗДОВ === */
+.detours-banner {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
+  background: var(--card-bg, rgba(128, 128, 128, 0.06));
+}
+
+.detours-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.detours-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.detours-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.detours-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+.detours-badge.has-alerts {
+  background: rgba(245, 158, 11, 0.16);
+  color: #f59e0b;
+}
+
+.detour-report-btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.35));
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.detour-report-btn:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.detours-list {
+  margin-top: 0.75rem;
+}
+
+.detours-empty {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted, #888);
+  line-height: 1.45;
+}
+
+.detour-item {
+  padding: 0.75rem 0.9rem;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.detour-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.detour-routes {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.detour-date {
+  font-size: 0.8rem;
+  color: var(--text-muted, #888);
+}
+
+.detour-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.detour-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.detour-modal-overlay.open {
+  display: flex;
+}
+
+.detour-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: var(--bg, #181a20);
+  color: var(--text, #f3f4f6);
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+body:not(.dark):not(.dark-theme) .detour-modal {
+  background: #ffffff;
+  color: #111827;
+}
+
+.detour-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.detour-modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.detour-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted, #888);
+  cursor: pointer;
+}
+
+.detour-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.detour-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.detour-label input,
+.detour-label select,
+.detour-label textarea {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.35));
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.detour-label select option {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.detour-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.detour-cancel-btn,
+.detour-submit-btn {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.detour-cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.35));
+  color: inherit;
+}
+
+.detour-submit-btn {
+  background: #2563eb;
+  border: none;
+  color: #ffffff;
+}
+
+.detour-submit-btn:hover {
+  background: #1d4ed8;
+}
+
+.detour-success-msg {
+  padding: 0.85rem;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}

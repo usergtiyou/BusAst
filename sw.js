@@ -1,4 +1,4 @@
-const CACHE_NAME = 'busast-cache-v1';
+const CACHE_NAME = 'busast-cache-v3';
 const ASSETS = [
   '/',
   '/index.html',
