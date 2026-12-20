@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H6PNS1T2KX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H6PNS1T2KX');
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0284c7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BusAst">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('PWA Service Worker зарегистрирован успешно'))
+        .catch(err => console.log('Ошибка регистрации PWA:', err));
+    });
+  }
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вокзалы и Аэропорт - Автобусы Астаны</title>
+    <link rel="canonical" href="https://busast.kz/tourists.html">
+    <meta name="description" content="Автобусы Астаны. Общественный транспорт Астаны" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+<link rel="icon" type ="image/png" sizes="16x16" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+<link rel="shortcut icon" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+</head>
+<!DOCTYPE html>
+<html lang="ru">
+<body id="top">
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">BusAst</a>
+      <div class="header-controls">
+      <select class="city-select" id="citySelect">
+        <option value="astana" selected>Астана</option>
+        <option value="almaty">Алматы (скоро)</option>
+        <option value="shymkent">Шымкент (скоро)</option>
+      </select>
+    </div>
+      <button class="theme-toggle" onclick="toggleTheme()">Сменить тему</button>  
+    </div>
+  <nav>
+      <div class="nav-container">
+        <div class="nav-link" data-href="index.html">Главная</div>
+        <div class="nav-link" data-href="tourists.html">Для туристов</div>
+        <div class="nav-link" data-href="routes.html">Маршруты автобусов</div>
+        <div class="nav-link" data-href="payment.html">Оплата проезда</div>
+        <div class="nav-link" data-href="closed.html">Закрытые маршруты</div>
+        <div class="nav-link" data-href="parks.html">Автопарки</div>
+        <div class="nav-link" data-href="lrt.html">Tarlan Astana LRT</div>
+        <div class="nav-link" data-href="hubs.html">Пересадочные узлы</div>
+        <div class="nav-link" data-href="apps.html">Полезные приложения</div>
+        <div class="nav-link active" data-href="calc.html">Калькулятор</div>
+        </div>
+    </nav>
+  </header>
+  <section class="calc-card">
+  <h2>Калькулятор расходов на проезд в Астане</h2>
+  <br>
+  <p class="info-note">
+    Рассчитайте затраты на транспорт в месяц и узнайте, выгодно ли покупать проездной билет.
+  </p>
+
+  <div class="calc-grid">
+    <div class="calc-field">
+      <label for="tripType">Тип маршрутов:</label>
+      <select id="tripType">
+        <option value="110">Городской / Экспресс / LRT (110 ₸ / 200 ₸)</option>
+        <option value="200">Только LRT (200 ₸)</option>
+        <option value="250">Пригородный маршрут (от 110 до 400 ₸)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label for="tripsPerDay">Поездок в день (с учётом пересадок):</label>
+      <input type="number" id="tripsPerDay" value="2" min="1" max="20">
+    </div>
+
+    <div class="calc-field">
+      <label for="daysPerMonth">Дней поездок в месяц:</label>
+      <input type="number" id="daysPerMonth" value="22" min="1" max="31">
+    </div>
+
+    <div class="calc-field">
+      <label for="transfersPerDay">Бесплатных пересадок в течение 60 мин (в день):</label>
+      <input type="number" id="transfersPerDay" value="0" min="0" max="10">
+    </div>
+  </div>
+
+  <div class="calc-results" id="calcResults">
+    <div class="res-box">
+      <span class="res-label">Всего платных поездок:</span>
+      <strong class="res-value" id="resTotalTrips">44</strong>
+    </div>
+    <div class="res-box">
+      <span class="res-label">Затраты по разовому тарифу:</span>
+      <strong class="res-value" id="resSingleCost">4 840 ₸</strong>
+    </div>
+    <div class="res-box">
+      <span class="res-label">Месячный проездной (город):</span>
+      <strong class="res-value">7 500 ₸</strong>
+    </div>
+  </div>
+
+  <div class="calc-verdict" id="calcVerdict"></div>
+</section>
+
+  <footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>О портале</h4>
+      <p>Неофициальный информационный справочник общественного транспорта города Астаны. Создан для удобства жителей и гостей столицы а также для помощи приезжим.</p>
+      
+      
+      <p style="margin-top: 0.75rem;">Хотите следить за новостями?</p>
+      <a href="https://t.me/BusAstOfficial" target="_blank" class="telegram-link">
+        Наш Telegram канал
+      </a>
+    </div>
+    <div class="feedback-card">
+  <div class="feedback-icon">✉️</div>
+  <div class="feedback-content">
+    <h4>Увидели ошибку или хотите дополнить информацию?</h4>
+    <p>
+      Напишите нам на почту: 
+      <a href="mailto:officialbusast@gmail.com" class="email-link">officialbusast@gmail.com</a>
+    </p>
+  </div>
+
+   <div class="footer-section">
+      <h4>Быстрая навигация</h4>
+      <ul class="footer-nav">
+        <div class="footer-links">
+        <div class="footer-link" data-href="index.html">Главная</div>
+        <div class="footer-link" data-href="tourists.html">Для туристов</div>
+        <div class="footer-link" data-href="routes.html">Маршруты</div>
+        <div class="footer-link" data-href="payment.html">Оплата</div>
+        <div class="footer-link" data-href="closed.html">Закрытые маршруты</div>
+        <div class="footer-link" data-href="parks.html">Автопарки</div>
+        <div class="footer-link" data-href="lrt.html">Tarlan Astana LRT</div>
+        <div class="footer-link" data-href="hubs.html">Пересадочные узлы</div>
+        <div class="footer-link" data-href="apps.html">Приложения</div>
+        <div class="footer-link" data-href="calc.html">Калькулятор</div>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Общественный транспорт Астаны. Все права защищены.</p>
+  </div>
+</footer>
+
+  <script>
+    function applySavedTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    applySavedTheme();
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    }
+  </script>
+  <a href="#top" class="back-to-top" title="Вернуться наверх" aria-label="Вернуться наверх">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</a>
+<div class="back-to-top" data-scroll-top title="Наверх">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</div>
+<script>
+  document.addEventListener('click', function(e) {
+   
+    const scrollTopBtn = e.target.closest('[data-scroll-top]');
+    if (scrollTopBtn) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+   
+    const target = e.target.closest('[data-href]');
+    if (target) {
+      const url = target.getAttribute('data-href');
+      const isExternal = target.getAttribute('data-target') === '_blank';
+
+      
+      if (e.ctrlKey || e.metaKey || e.button === 1) {
+        window.open(url, '_blank');
+        return;
+      }
+
+   
+      if (isExternal) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+     
+        window.location.href = url;
+      }
+    }
+  });
+</script>
+<script>
+  document.addEventListener('click', function(e) {
+
+    const scrollTopBtn = e.target.closest('[data-scroll-top]');
+    if (scrollTopBtn) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+  
+    const target = e.target.closest('[data-href]');
+    if (target) {
+      const url = target.getAttribute('data-href');
+      const isExternal = target.getAttribute('data-target') === '_blank';
+
+      if (e.ctrlKey || e.metaKey || e.button === 1) {
+        window.open(url, '_blank');
+        return;
+      }
+
+      if (isExternal) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = url;
+      }
+    }
+  });
+</script>
+<script>
+  const tripType = document.getElementById("tripType");
+  const tripsPerDay = document.getElementById("tripsPerDay");
+  const daysPerMonth = document.getElementById("daysPerMonth");
+  const transfersPerDay = document.getElementById("transfersPerDay");
+
+  const resTotalTrips = document.getElementById("resTotalTrips");
+  const resSingleCost = document.getElementById("resSingleCost");
+  const calcVerdict = document.getElementById("calcVerdict");
+
+  const PASS_PRICE = 7500; // Стоимость месячного городского проездного
+
+  function calculateTransport() {
+    const fare = Number(tripType.value) || 0;
+    const trips = Math.max(0, Number(tripsPerDay.value) || 0);
+    const days = Math.max(0, Number(daysPerMonth.value) || 0);
+    const freeTransfers = Math.max(0, Math.min(trips, Number(transfersPerDay.value) || 0));
+
+    const paidTripsPerDay = Math.max(0, trips - freeTransfers);
+    const totalPaidTrips = paidTripsPerDay * days;
+    const totalCost = totalPaidTrips * fare;
+
+    resTotalTrips.textContent = totalPaidTrips;
+    resSingleCost.textContent = totalCost.toLocaleString("ru-RU") + " ₸";
+
+    if (totalCost > PASS_PRICE) {
+      const diff = totalCost - PASS_PRICE;
+      calcVerdict.textContent = ` Выгоднее купить месячный проездной: экономия составит ${diff.toLocaleString("ru-RU")} ₸ в месяц.`;
+    } else if (totalCost === PASS_PRICE) {
+      calcVerdict.textContent = " Затраты равны стоимости месячного проездного.";
+    } else {
+      const diff = PASS_PRICE - totalCost;
+      calcVerdict.textContent = ` Выгоднее платить разово: проездной выйдет дороже на ${diff.toLocaleString("ru-RU")} ₸.`;
+    }
+  }
+
+  [tripType, tripsPerDay, daysPerMonth, transfersPerDay].forEach(el => {
+    el.addEventListener("input", calculateTransport);
+  });
+
+  calculateTransport();
+</script>
+</body>
+</html>

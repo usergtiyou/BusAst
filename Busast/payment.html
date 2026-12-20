@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+     <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H6PNS1T2KX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H6PNS1T2KX');
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0284c7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BusAst">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('PWA Service Worker зарегистрирован успешно'))
+        .catch(err => console.log('Ошибка регистрации PWA:', err));
+    });
+  }
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оплата проезда — Транспорт Астаны</title>
+  <link rel="canonical" href="https://busast.kz/payment.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+<link rel="icon" type ="image/png" sizes="16x16" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+<link rel="shortcut icon" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
+  </head>
+<body id="top">
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">BusAst</a>
+      <div class="header-controls">
+      <select class="city-select" id="citySelect">
+        <option value="astana" selected>Астана</option>
+        <option value="almaty">Алматы (скоро)</option>
+        <option value="shymkent">Шымкент (скоро)</option>
+      </select>
+    </div>
+      <button class="theme-toggle" onclick="toggleTheme()">Сменить тему</button>
+      
+    </div>
+  <nav>
+      <div class="nav-container">
+        <div class="nav-link" data-href="index.html">Главная</div>
+        <div class="nav-link" data-href="tourists.html">Для туристов</div>
+        <div class="nav-link" data-href="routes.html">Маршруты автобусов</div>
+        <div class="nav-link active" data-href="payment.html">Оплата проезда</div>
+        <div class="nav-link" data-href="closed.html">Закрытые маршруты</div>
+        <div class="nav-link" data-href="parks.html">Автопарки</div>
+        <div class="nav-link" data-href="lrt.html">Tarlan Astana LRT</div>
+        <div class="nav-link" data-href="hubs.html">Пересадочные узлы</div>
+        <div class="nav-link" data-href="apps.html">Полезные приложения</div>
+        <div class="nav-link" data-href="calc.html">Калькулятор</div>
+        </div>
+    </nav>
+  </header>
+
+  <main>
+    <span class="reading-time">Время чтения: 3 мин</span>
+    <h2>Тарифы и способы оплаты</h2>
+    <p style="margin-top: 0.5rem; color: var(--text-muted);">
+      Вся информация о стоимости проезда, доступных сервисах оплаты и штрафах.
+    </p>
+
+    
+    <h3 class="payment-section-title">Стоимость проезда</h3>
+    <div class="grid-cards">
+      <div class="card">
+        <h3>Безналичный расчёт</h3>
+        <p style="font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 0.5rem 0;">110 ₸</p>
+        <p>При оплате любым электронным способом (карта, QR, мобильные приложения).</p>
+      </div>
+      <div class="card">
+        <h3>Оплата наличными</h3>
+        <p style="font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 0.5rem 0;">200 ₸</p>
+        <p>Расчёт наличными средствами у водителя.</p>
+      </div>
+      <div class="card">
+        <h3>Льготный & Школьный проезд</h3>
+        <p style="font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 0.5rem 0;">Бесплатно / 0 ₸</p>
+        <p>Для школьников до 18 лет и льготных категорий граждан Астаны при наличии валидированной именной карты.</p>
+      </div>
+    </div>
+
+    
+    <h3 class="payment-section-title">7 способов электронной оплаты</h3>
+    <div class="grid-cards">
+      
+      
+      <div class="card">
+        <img src="png/qr.png" alt="Avtobys QR" class="card-img">
+        <h3>1. Приложение Avtobys (QR)</h3>
+        <p>В приложении Avtobys или какого-нибудь банка нажмите кнопку «QR», наведите камеру на наклейку в салоне и подтвердите оплату. Школьники и пенсионеры могут оформить виртуальный тариф в приложении Avtobys, чтобы пользоваться льготой без физической карты.</p>
+      </div>
+
+      
+      <div class="card">
+        <img src="png/bluetooth.png" alt="Bluetooth" class="card-img">
+        <h3>2. Bluetooth-оплата в Avtobys</h3>
+        <p>Автоматическое определение автобуса через Bluetooth в приложении Avtobys — оплата в один клик без сканирования QR.</p>
+      </div>
+
+      
+      <div class="card">
+        <img src="png/numb.png" alt="Avtobys QR" class="card-img">
+        <h3>3. Бортовой номер</h3>
+        <p>В приложении Avtobys нажмите кнопку «Номер», введите бортовой номер с наклейки в салоне и подтвердите списание с кошелька.</p>
+      </div>
+
+      
+      <div class="card">
+        <img src="png/nfc.png" alt="Avtobys QR" class="card-img">
+        <h3>4.NFC</h3>
+        <p>Выберите «NFC» в приложении Avtobys и поднесите верхнюю часть смартфона к валидатору. Убедитесь в активности функции NFC и наличии баланса в кошельке приложения.</p>
+      </div>
+
+      
+      <div class="card">
+        <img src="png/sms.png" alt="Avtobys QR" class="card-img">
+        <h3>5.SMS</h3>
+        <p>Отправьте транспортный код с наклейки в салоне на короткий номер 2505. В ответном сообщении придет электронный билет с QR-кодом для предъявления контролёру.</p>
+      </div>
+
+      
+      <div class="card">
+        <img src="png/detskaya.png" alt="Avtobys QR" class="card-img">
+        <h3>6. Детский или льготный проездной</h3>
+        <p>Для школьников и пенсионеров доступны транспортные карты за 1200 теңге, дающие право на бесплатный проезд при обязательной валидации. Без карты проезд оплачивается по стандартному тарифу 110 теңге. Для остальных граждан доступна стандартная карта за 1000 теңге с возможностью пополнения баланса. Оформить именную льготную или стандартную транспортную карту можно онлайн на официальном сайте 
+  <a href="https://transcard.kz" target="_blank" rel="noopener noreferrer">transcard.kz</a> 
+  либо лично обратиться в центральную кассу по адресу: <strong>пр. Рахимжана Кошкарбаева 50/1</strong>.</p>
+      </div>
+
+      
+      <div class="card">
+        <img src="png/bank.png" alt="Avtobys QR" class="card-img">
+        <h3>7.Банковская карта</h3>
+        <p>При входе в автобус просто приложите вашу бесконтактную банковскую карту к валидатору для автоматического списания оплаты.</p>
+      </div>
+
+    </div>
+    <div class="pass-info-card">
+  <h3>Месячные проездные</h3>
+  <p>
+    Также доступны месячные проездные стоимостью от <strong>7500 теңге</strong> до <strong>13500 теңге</strong>, а также трехмесячный проездной за <strong>20000 теңге</strong>.
+  </p>
+</div>
+
+    
+    <div class="penalty-warning">
+      <div class="icon"></div>
+      <div>
+        <h3>Внимание:</h3>
+        <p>
+          За безбилетный проезд в общественном транспорте предусмотрен <strong>штраф в размере 2 МРП</strong> (согласно ст. 622 КоАП РК). Оплачивайте проезд сразу при входе в автобус и сохраняйте электронный чек или билет до конца поездки!
+        </p>
+      </div>
+    </div>
+  
+<section class="faq-section">
+  <h2 class="section-title"> Вопросы по оплате проезда и картам</h2>
+  <div class="faq-accordion">
+
+    <details class="faq-item">
+      <summary>Как оплатить проезд через приложение Avtobys или Kaspi?</summary>
+      <div class="faq-answer">
+        Откройте сканер QR в приложении <strong>Avtobys</strong> или <strong>Kaspi.kz</strong>, наведите камеру на QR-код внутри салона автобуса и подтвердите списание 110 ₸. Также в Avtobys доступна оплата по Bluetooth и по коду транспортного средства.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Где пополнить транспортную карту Transcard?</summary>
+      <div class="faq-answer">
+        Пополнить баланс карты без комиссии можно онлайн через приложения <strong>Avtobys, Kaspi.kz, Halyk Homebank</strong>, а также наличными через специализированные кассы и терминалы QIWI / Kaspi.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Что делать, если при оплате через QR произошел сбой?</summary>
+      <div class="faq-answer">
+        Если деньги списались, но электронный чек не отобразился, проверьте историю операций в банковском приложении. В случае споров покажите контролеру квитанцию из истории платежей или оплатите альтернативным способом (Bluetooth / номер автобуса).
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Выгодно ли покупать месячный проездной за 7 500 ₸?</summary>
+      <div class="faq-answer">
+        Проездной окупается, если вы совершаете более <strong>68 поездок в месяц</strong> (примерно от 3 поездок в день при 22 рабочих днях или с пересадками). Детальный расчет можно посмотреть в нашем <span class="text-link" data-href="calc.html">Калькуляторе</a>.
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<section class="zone-checker-card">
+  <h3>Проверка тарифной зоны пригорода</h3>
+  <p class="zone-checker-desc">Выберите населённый пункт, чтобы узнать тарифную зону и стоимость проезда:</p>
+
+  <div class="zone-checker-controls">
+    <select id="suburbSelect" class="zone-select">
+      <option value="">— Выберите посёлок или направление —</option>
+      <optgroup label="Зона 1 (ближний пригород — 110 ₸)">
+        <option value="1">Косшы (маршруты № 302, 303, 320, 323)</option>
+        <option value="1">Караоткель / Ильинка (маршрут № 305)</option>
+        <option value="1">Жибек Жолы (маршруты № 304, 315, 316, 322, 327)</option>
+        <option value="1">Коянды (маршруты № 307/307А, 317)</option>
+        <option value="1">Талапкер (маршруты № 306, 310, 311, 326)</option>
+        <option value="1">Каражар (маршрут № 305, 312)</option>
+        <option value="1">Тайтобе (маршрут № 302)</option>
+      </optgroup>
+      <optgroup label="Зона 2 (средний пригород — 200 ₸)">
+        <option value="2">Кабанбай батыра / Рождественка (маршруты № 308, 309)</option>
+        <option value="2">Рахымжана Кошкарбаева (маршрут №309)</option>
+        <option value="2">Бозайгыр (маршрут № 329)</option>
+        <option value="2">Софиевка (маршрут № 317)</option>
+        <option value="2">Ыбырая Алтынсарина (маршрут № 319)</option>
+        <option value="2">Нуресиль (маршрут № 311)</option>
+        <option value="2">Кызылсуат (маршруты № 313, 314)</option>
+        <option value="2">Каражар (маршруты № 308, 309)</option>
+        <option value="2">дачный посёлок Нурлы (маршрут № 321)</option>
+        <option value="2">Аккайын (маршрут № 318)</option>
+      </optgroup>
+      <optgroup label="Зона 3 (дальний пригород — 300 ₸)">
+        <option value="3">Акмол / Малиновка (маршруты №305, 312)</option>
+        <option value="3">Отемыс (маршруты № 312)</option>
+        <option value="3">Жалтырколь (маршрут № 316)</option>
+        <option value="3">Бабатай (маршрут № 315, 327)</option>
+        <option value="3">Арнасай (маршрут № 327)</option>
+      </optgroup>
+      <optgroup label="Зона 4 (отдалённые направления — 400 ₸)">
+        <option value="4">Аршалы / Вишнёвка (маршрут № 315)</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <div id="zoneResult" class="zone-result" style="display: none;"></div>
+</section>
+
+  </main>
+
+  
+  <footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>О портале</h4>
+      <p>Неофициальный информационный справочник общественного транспорта города Астаны. Создан для удобства жителей и гостей столицы а также для помощи приезжим.</p>
+      
+      
+      <p style="margin-top: 0.75rem;">Хотите следить за новостями?</p>
+      <a href="https://t.me/BusAstOfficial" target="_blank" class="telegram-link">
+        Наш Telegram канал
+      </a>
+    </div>
+    <div class="feedback-card">
+  <div class="feedback-icon">✉️</div>
+  <div class="feedback-content">
+    <h4>Увидели ошибку или хотите дополнить информацию?</h4>
+    <p>
+      Напишите нам на почту: 
+      <a href="mailto:officialbusast@gmail.com" class="email-link">officialbusast@gmail.com</a>
+    </p>
+  </div>
+
+     <div class="footer-section">
+      <h4>Быстрая навигация</h4>
+      <ul class="footer-nav">
+        <div class="footer-links">
+        <div class="footer-link" data-href="index.html">Главная</div>
+        <div class="footer-link" data-href="tourists.html">Для туристов</div>
+        <div class="footer-link" data-href="routes.html">Маршруты</div>
+        <div class="footer-link" data-href="payment.html">Оплата</div>
+        <div class="footer-link" data-href="closed.html">Закрытые маршруты</div>
+        <div class="footer-link" data-href="parks.html">Автопарки</div>
+        <div class="footer-link" data-href="lrt.html">Tarlan Astana LRT</div>
+        <div class="footer-link" data-href="hubs.html">Пересадочные узлы</div>
+        <div class="footer-link" data-href="apps.html">Приложения</div>
+        <div class="footer-link" data-href="calc.html">Калькулятор</div>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Общественный транспорт Астаны. Все права защищены.</p>
+  </div>
+</footer>
+  <script>
+    
+    function applySavedTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    applySavedTheme();
+
+    
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    }
+  </script>
+<div class="back-to-top" data-scroll-top title="Наверх">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</div>
+<script>
+  document.addEventListener('click', function(e) {
+   
+    const scrollTopBtn = e.target.closest('[data-scroll-top]');
+    if (scrollTopBtn) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+   
+    const target = e.target.closest('[data-href]');
+    if (target) {
+      const url = target.getAttribute('data-href');
+      const isExternal = target.getAttribute('data-target') === '_blank';
+
+      
+      if (e.ctrlKey || e.metaKey || e.button === 1) {
+        window.open(url, '_blank');
+        return;
+      }
+
+   
+      if (isExternal) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+     
+        window.location.href = url;
+      }
+    }
+  });
+</script>
+</body>
+</html>
