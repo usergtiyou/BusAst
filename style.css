@@ -2966,3 +2966,35 @@ body:not(.dark):not(.dark-theme) .detour-modal {
   font-size: 0.9rem;
   line-height: 1.4;
 }
+
+.park-address-link {
+  color: #0077cc;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 119, 204, 0.45);
+  padding-bottom: 1px;
+  outline: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.park-address-link:hover {
+  color: #005fa3;
+  border-bottom-color: #005fa3;
+}
+
+.park-address-link:focus-visible {
+  outline: 2px solid #0077cc;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+body.dark .park-address-link,
+body.dark-theme .park-address-link {
+  color: #5cb3ff;
+  border-bottom-color: rgba(92, 179, 255, 0.45);
+}
+
+body.dark .park-address-link:hover,
+body.dark-theme .park-address-link:hover {
+  color: #8cc9ff;
+  border-bottom-color: #8cc9ff;
+}

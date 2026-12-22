@@ -132,8 +132,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeFilter = "all";
 
   const LANDMARK_ROUTES = {
-    "дом министерств": ["10", "15/15А", "18", "19", "29/29А", "30", "40", "47", "51", "54", "55А", "55Б", "56", "60А", "60Б", "61", "78", "504", "506", "507", "508"],
-    "хан шатыр": ["26", "29/29А", "32", "46", "50", "53", "55А/55Б", "56", "66", "67", "501"],
+    "дом министерств": ["10", "15/15А", "18", "19", "21", "29/29А", "30", "40", "47", "51", "54", "55А", "55Б", "56", "60А", "60Б", "61", "78", "504", "506", "507", "508"],
+    "хан шатыр": ["26", "29/29А", "32", "46", "50", "53", "55А", "55Б", "56", "66", "67", "501"],
     "mega silk way": ["10", "37", "47", "51", "53", "78", "84", "302", "303", "308", "309", "314", "320", "323"],
     "аэропорт": ["10", "12", "501"],
     "нурлы жол": ["2", "3", "11", "14", "21", "32", "48", "50", "57", "60А", "66", "75", "503", "507", "508"],
@@ -143,21 +143,19 @@ document.addEventListener("DOMContentLoaded", () => {
     "астана арена": ["10", "37", "49", "51", "53", "60А", "60Б", "302", "303", "308", "309"],
     "ену": ["3", "19", "25", "28", "48", "61", "68", "78"],
     "азия парк": ["10", "29/29А", "32", "37", "40", "51", "52", "57", "302", "303", "308", "309", "504"],
-    "сарыарка": ["12", "26", "32", "35", "46", "50", "53", "54", "55А", "55Б", "63", "67", "305", "312"]
+    "сарыарка": ["12", "26", "32", "35", "46", "50", "53", "54", "55А", "55Б", "63", "67", "305", "312"],
+    "байтерек": ["10", "12", "21", "29/29А", "35", "50", "70", "121"]
   };
 
-  function getRowCategory(row, numText) {
+    function getRowCategory(row, numText) {
     const baseNum = parseInt(numText, 10);
-    if (
-      row.querySelector(".express-tag") ||
-      row.textContent.toLowerCase().includes("экспресс") ||
-      (baseNum >= 500 && baseNum < 600)
-    ) {
+    if (row.querySelector(".express-tag") || (baseNum >= 500 && baseNum < 600)) {
       return "express";
     }
     if (baseNum >= 300 && baseNum < 400) return "suburb";
     return "city";
   }
+
 
   window.filterRoutes = function () {
     const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
@@ -178,6 +176,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const numText = extractRouteNumber(cells[0]).toUpperCase();
       const rowCat = getRowCategory(row, numText);
+        function extractRouteNumber(cell) {
+    if (!cell) return "";
+    const raw = cell.innerText.split("\n")[0];
+    const match = raw.replace(/★|☆/g, "").replace(/№/g, "").trim().match(/^[\d]+[\dА-Яа-яA-Za-z\/]*/);
+    return match ? match[0] : "";
+  }
+
 
       const matchesCategory = activeFilter === "all" || rowCat === activeFilter;
 

@@ -27,8 +27,8 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вокзалы и Аэропорт - Автобусы Астаны</title>
-    <link rel="canonical" href="https://busast.kz/tourists.html">
+    <title>Калькулятор - Автобусы Астаны</title>
+    <link rel="canonical" href="https://busast.kz/calc.html">
     <meta name="description" content="Автобусы Астаны. Общественный транспорт Астаны" />
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" sizes="32x32" href="png/Gemini_Generated_Image_47ujsf47ujsf47uj.jpg">
@@ -79,11 +79,12 @@
   <div class="calc-grid">
     <div class="calc-field">
       <label for="tripType">Тип маршрутов:</label>
-      <select id="tripType">
-        <option value="110">Городской / Экспресс / LRT (110 ₸ / 200 ₸)</option>
-        <option value="200">Только LRT (200 ₸)</option>
-        <option value="250">Пригородный маршрут (от 110 до 400 ₸)</option>
-      </select>
+          <select id="tripType">
+      <option value="110">Городской маршрут (110 ₸)</option>
+      <option value="200">LRT (200 ₸)</option>
+      <option value="250">Экспресс-маршрут (250 ₸)</option>
+      <option value="250">Пригородный маршрут (от 110 до 400 ₸)</option>
+    </select>
     </div>
 
     <div class="calc-field">
@@ -255,7 +256,7 @@
   const resSingleCost = document.getElementById("resSingleCost");
   const calcVerdict = document.getElementById("calcVerdict");
 
-  const PASS_PRICE = 7500; // Стоимость месячного городского проездного
+  const PASS_PRICE = 7500; 
 
   function calculateTransport() {
     const fare = Number(tripType.value) || 0;
